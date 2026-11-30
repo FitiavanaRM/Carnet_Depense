@@ -20,7 +20,7 @@ class TransactionRepository @Inject constructor(
     // somme n depense
     val totalExpense: Flow<Long> = dao.observeTotalExpense()
 
-    // enregistre nv transaction
+    // enregistre n transaction
     suspend fun addTransaction(type: TransactionType, amount: Long, label: String) {
         dao.insert(
             TransactionEntity(
