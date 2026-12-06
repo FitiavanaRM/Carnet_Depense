@@ -58,3 +58,37 @@ fun DashboardSection(
         }
     }
 }
+
+@Composable
+private fun BalanceCard(balance: Long) {
+    // Vert si le solde est positif ou nul, rouge s'il est négatif
+    val balanceColor = if (balance >= 0) AppColors.IncomeOnDark else AppColors.ExpenseOnDark
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        colors = CardDefaults.cardColors(containerColor = AppColors.Ink)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 22.dp)) {
+            Text(
+                text = "Solde",
+                color = AppColors.OnDarkMuted,
+                fontSize = 16.sp
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = formatAr(balance),
+                color = balanceColor,
+                fontSize = 40.sp,
+                fontWeight = FontWeight.ExtraBold,
+                maxLines = 1
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "Entrées − dépenses",
+                color = AppColors.OnDarkMuted,
+                fontSize = 15.sp
+            )
+        }
+    }
+}
