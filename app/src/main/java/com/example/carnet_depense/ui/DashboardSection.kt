@@ -92,3 +92,43 @@ private fun BalanceCard(balance: Long) {
         }
     }
 }
+
+@Composable
+private fun SummaryCard(
+    title: String,
+    amount: Long,
+    color: Color,
+    icon: ImageVector,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = AppColors.CardGrey)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
+            Row {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = AppColors.Muted,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = title,
+                    color = AppColors.Muted,
+                    fontSize = 15.sp
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = formatAr(amount),
+                color = color,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
+        }
+    }
+}
