@@ -19,6 +19,17 @@ fun AddTransactionDialog(
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     ) {
 
+        OutlinedTextField(
+            value = form.amountInput,
+            onValueChange = onAmountChange,
+            // ...
+        )
+
+        OutlinedTextField(
+            value = form.label,
+            onValueChange = onLabelChange,
+            // ...
+        )
     }
 }
 
