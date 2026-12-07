@@ -35,4 +35,11 @@ fun HomeScreen(viewModel: TransactionViewModel) {
     val errorMessage by viewModel.errorMessage.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
 
+    // Affiche un message d'erreur puis l'efface
+    LaunchedEffect(errorMessage) {
+        errorMessage?.let { message ->
+            snackbarHostState.showSnackbar(message)
+            viewModel.onErrorShown()
+        }
+    }
 }
