@@ -95,4 +95,15 @@ fun HomeScreen(viewModel: TransactionViewModel) {
             )
         }
     }
+
+    if (form.isOpen) {
+        AddTransactionDialog(
+            form = form,
+            onTypeChange = viewModel::onTypeChange,
+            onAmountChange = viewModel::onAmountChange,
+            onLabelChange = viewModel::onLabelChange,
+            onCancel = viewModel::closeForm,
+            onSave = viewModel::saveTransaction
+        )
+    }
 }
