@@ -42,4 +42,57 @@ fun HomeScreen(viewModel: TransactionViewModel) {
             viewModel.onErrorShown()
         }
     }
+
+    Scaffold(
+        containerColor = AppColors.Background,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = viewModel::openForm,
+                containerColor = AppColors.Ink,
+                contentColor = Color.White,
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Add,
+                    contentDescription = "Ajouter une transaction"
+                )
+            }
+        }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 20.dp)
+        ) {
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = "Mon Budget",
+                color = AppColors.Ink,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+            Spacer(Modifier.height(16.dp))
+
+            DashboardSection(state = dashboard)
+
+            Spacer(Modifier.height(24.dp))
+            Text(
+                text = "Dernières transactions",
+                color = AppColors.Ink,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(8.dp))
+
+            TransactionList(
+                transactions = dashboard.transactions,
+                isLoading = dashboard.isLoading,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            )
+        }
+    }
 }
